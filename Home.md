@@ -1,91 +1,36 @@
-Welcome to the phion wiki!
 
-# Phion
+Phion is an all-in-one rice manager. By using this program, you can easily create, store, manage, install, and even share your rice packages.
 
-Phion is an all-in-one rice manager for your desktop. I've had issues with managing a lot of dots and configurations. Keeping them on Github is okay and gets the job done (somewhat) but copy pasting configs becomes a repetitive task. Phion aims at easing that monotonous process. Phion will allow you to switch between dots way more easily and make managing multiple rices easier in a much more organized way.
+The main motivation behind this project was that I've had issues with managing a lot of dots and configurations. Keeping them on Github is okay and gets the job done (somewhat) but copy pasting configs becomes a repetitive task. Phion aims at easing that monotonous process. Phion will allow you to switch between dots way more easily and manage them in a way more organized manner.
 
-If I get time, I may as well make this into an online service where people can share their `.phkg` files.
+I have broken down various its various functions into multiple segments.
 
-Phion will be using a custom extension called `.phkg` which stores all the files necessary for your rice. 
-Phion package will contain wallpapers, dot config folders and other notes for the user to use or scripts as well.
+- ## Create
 
-A phion rice package structure-
-```
-📦example.phkg
- ┣ 📂configs
- ┃ ┣ 📂Kitty
- ┃ ┃ ┗ 📜kitty.conf
- ┃ ┣ 📂Polybar
- ┃ ┃ ┗ 📜polybar.conf
- ┃ ┗ 📂Rofi
- ┃ ┃ ┗ 📜rofi.conf
- ┣ 📂wallpapers
- ┃ ┣ 📜dark.png
- ┃ ┣ 📜extra.png
- ┃ ┗ 📜light.png
- ┣ 📂wm
- ┃ ┣ 📂awesome
- ┃ ┃ ┗ 📜config
- ┃ ┗ 📂i3
- ┃ ┃ ┗ 📜i3.conf
- ┣ 📜example.phn
- ┗ 📜install.sh
-```
+	While starting out with ricing, it may as well be a daunting task. Looking at documentations and configs may overwhelm people. If all a user wants is to change a few keybinds, border colors, wallpaper, accents and terminal colors, PHION can be quite useful for this purpose as it can be used to generate basic configurations, similar to how `pywal` or `wal` works.
 
-You don't necesarily need PHION to use a `.phkg` file as its just a zip file, but it makes it easier to install, save and share your rices.
+	PHION doesn't discourage people from diving into documentations or advanced stuff. Mainly because of its simplicity. PHION will only provide the most basic configuration options. Somewhat like a quick template. In order to customize it further the user has to dive deeper into ricing. 
 
-## wallpapers
+- ## Store and Manage
 
-The wallpaper folder is one the most simple to begin with. It contains the images required for the rice. A rice can have multiple wallpapers, and then it would be upto the user to decide what wallpaper they want to use. 
+	While creating basic configs is nice to have, what I want PHION's main functionality to be is to store and manage multiple rices. When creating a rice, you would have the option to either generate a basic rice by just providing a wallpaper and a color scheme or import an existing rice by providing the necessary files.
 
-When creating the package, it is advised to keep all your wallpapers at a single place. I prefer storing my rice wallpapers at `$HOME/Pictures` folder. But you can store it almost anywhere you want.
+	These rices can be also exported as a full package `.phkg` file for easy management.
 
-This may seem unecessary, but each wallpaper has its own class. Each wallpaper class contains
+- ## Install & Setup
 
-```
-wallpaper_name <string>
-wallpaper_location <string> # Which is set by the phkg creator.
-```
+	PHION will also contain a collection of scripts which would facilitate setting up of the rice of your preferred Window Manager and tools. It would also take care of your existing configurations by creating the necessary backup files in case anything goes wrong.
+	
+	For people looking to make packages for PHION please check out the [packaging section](Packaging)
 
-When the user installs a `.phkg` the wallpaper files are copied over to the `wallpaper_location`. In case this location is not accessible due to permissions, the location then falls back to `$HOME/Pictures` where you would then need to move it to the specified location. It would be better to keep the wallpapers in a generalized location.
+- ## Share
 
-## Application Configs
+	Since `.phkg` is one single package, you can easily share it other people without having to link your Github Repositories or creating any symlinks or anything. 
 
-The `configs` folder in the package is the most important folder. Wihthout this, you cannot call it a rice. The application configs contain folders for application dot files such as terminal configs (kitty, alacritty, etc), polybar, rofi, dunst, picom, etc. Note that you are not supposed to store the WM configs inside this folder.
+	### Plans for Future
 
-Each application folder can have multiple files and when installing the package, the entire application folder is moved to the specified location. It is required that the configs should be at their default locations which is generally at `$HOME/.config`. 
+	If this project works out, I may as well create an online service along with an API that people can use to share, similar to how [gnome-looks](https://www.gnome-look.org/) works. 
 
-Each application is also an object with the following structure-
 
-```
-application_name <string>
-config_folder_path <string>
-files_included <list>
-```
 
-## WMs
-
-The reason for why window manager configs are not in the application configs is simply because I prefer this type of organization. **It is possible for a rice to have multiple WMs configs**. Honestly, why limit your setup to just a single window manager? While it is True that one is only going to use a single WM at a time, it still adds a lot of customizability/flexibility. You wouldn't need to create multiple packages for the same color scheme rices just for different WMs... All of that now comes under the same package.
-
-WM class structure (Similar to the previous class)
-
-```
-WM_name <string>
-config_folder_path <string>
-files_included <list>
-```
-
-`TIP:` It is advisable to split your WM configs into 2 parts (I'll be giving an example for i3):- `styling.conf` `i3.conf`
-While `i3.conf` contains all of your keybinds and applications that autostart, `styling.conf` will contain all the colors, gaps configurations, etc for the rice. (This is still optional, but it would save you a lot of time if you don't like changing your keybinds that were created by someone else)
-
-## Variants
-
-This is quite a hard and confusing feature to explain and then implemement, so I'll keep this here for later.
-
-## install.sh (Optional)
-
-This may not be required by most people, but if your rice requires some other configurations than simply copy-pasting the dot files then use this inside the package. Users are required to view what the shell file does before running it for security reasons.
-
-## Phion Config / .phn
-Phion config is auto generated by PHION when packing a rice into a package. This contains instructions and metadata for the package. Basically a pickle dump. When loading a package, it is a must for it to have this file else the rice wouldn't load.
 
