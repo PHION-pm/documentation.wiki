@@ -75,9 +75,11 @@ files_included <list>
 `TIP:` It is advisable to split your WM configs into 2 parts (I'll be giving an example for i3):- `styling.conf` `i3.conf`
 While `i3.conf` contains all of your keybinds and applications that autostart, `styling.conf` will contain all the colors, gaps configurations, etc for the rice. (This is still optional, but it would save you a lot of time if you don't like changing your keybinds that were created by someone else)
 
+To see what WMs and programs are going to be supported check out [Support](Support)
+
 ## Variants
 
-This is quite a hard and confusing feature to explain and then implemement, so I'll keep this here for later.
+This is quite a hard and confusing feature to explain and then implement, so I'll keep this here for later.
 
 ## install.sh (Optional)
 

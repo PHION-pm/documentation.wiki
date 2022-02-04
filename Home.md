@@ -3,6 +3,8 @@ Phion is an all-in-one rice manager. By using this program, you can easily creat
 
 The main motivation behind this project was that I've had issues with managing a lot of dots and configurations. Keeping them on Github is okay and gets the job done (somewhat) but copy pasting configs becomes a repetitive task. Phion aims at easing that monotonous process. Phion will allow you to switch between dots way more easily and manage them in a way more organized manner.
 
+To see what WMs and programs are going to be supported check out [Support](Support)
+
 I have broken down various its various functions into multiple segments.
 
 - ## Create
