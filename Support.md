@@ -13,11 +13,14 @@ I plan on supporting the following WMs initally:
 - QTile
 - Bspwm
 
+## Currently Supported Applications/Tools
+
 For programs the list goes like this:
 - kitty
 - Polybar
 - Rofi
 - Dunst
 - Picom (maybe, idk)
+- GTK Themes
 
 Once a boilerplate for the scripts comes out explaining what they need to do, feel free to submit an issue and pull request for support for your favorite window manager and program.
