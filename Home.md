@@ -23,7 +23,7 @@ I have broken down various its various functions into multiple segments.
 
 	PHION will also contain a collection of scripts which would facilitate setting up of the rice of your preferred Window Manager and tools. It would also take care of your existing configurations by creating the necessary backup files in case anything goes wrong.
 	
-	For people looking to make packages for PHION please check out the [packaging section](Packaging)
+	For people looking to make packages for PHION please check out the [packaging section](Package%20Structure.md)
 
 - ## Share
 

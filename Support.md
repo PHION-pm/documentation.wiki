@@ -8,7 +8,7 @@ Writing script in itself shouldn't be that hard of a thing as it mainly is movin
 ## Currently Supported WMs
 
 The early builds for PHION would include support for quite a few window managers, but expect the number to grow as the project matures with time.
-I plan on supporting the following WMs initally:
+I plan on supporting the following WMs initially:
 - i3wm
 - QTile
 - Bspwm
